@@ -1,0 +1,2356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Angie 🎂</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html, body {
+            width: 100%; height: 100%;
+            overflow: hidden;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #06000f;
+            color: #fff;
+            touch-action: none;
+            user-select: none;
+        }
+
+        /* ══════════════════════════════════
+           SCREEN SYSTEM
+        ══════════════════════════════════ */
+        .screen {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.85s ease;
+        }
+        .screen.hidden { opacity: 0; pointer-events: none; }
+        .screen.gone   { display: none !important; }
+
+        /* ══════════════════════════════════
+           SCREEN 0 — SPLASH
+        ══════════════════════════════════ */
+        #s0 {
+            z-index: 400;
+            background: radial-gradient(ellipse at 50% 40%, #1c003a 0%, #06000f 70%);
+            gap: 20px;
+            text-align: center;
+            padding: 30px 24px;
+        }
+
+        /* Confetti bg */
+        #confettiBg {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .conf {
+            position: absolute;
+            width: 8px; height: 14px;
+            border-radius: 2px;
+            animation: confFall var(--d) linear var(--dl) infinite;
+            opacity: 0;
+        }
+        @keyframes confFall {
+            0%   { transform: translateY(-20px) rotate(0deg);   opacity: 1; }
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0.3; }
+        }
+
+        .splash-badge {
+            background: linear-gradient(135deg, #ff1493, #c2006b);
+            border-radius: 50%;
+            width: clamp(80px,20vw,110px);
+            height: clamp(80px,20vw,110px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(38px,10vw,56px);
+            box-shadow: 0 0 40px rgba(255,20,147,0.6), 0 0 80px rgba(255,20,147,0.3);
+            animation: badgeBounce 2s ease-in-out infinite;
+            flex-shrink: 0;
+        }
+        @keyframes badgeBounce {
+            0%,100% { transform: translateY(0) scale(1);    }
+            50%      { transform: translateY(-10px) scale(1.07); }
+        }
+
+        .splash-title {
+            font-size: clamp(26px, 7.5vw, 48px);
+            font-weight: 900;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #fff 0%, #ffb6c1 50%, #ff69b4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 20px rgba(255,105,180,0.5));
+        }
+
+        .splash-sub {
+            font-size: clamp(13px, 3.5vw, 16px);
+            color: #c9a8ff;
+            letter-spacing: 0.5px;
+        }
+
+        #btnMulai {
+            margin-top: 6px;
+            padding: 17px 52px;
+            font-size: clamp(17px, 4.5vw, 22px);
+            font-weight: 800;
+            color: #fff;
+            background: linear-gradient(135deg, #ff1493 0%, #ff69b4 50%, #c2006b 100%);
+            background-size: 200% auto;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            animation: shimmer 2.5s linear infinite, popPulse 1.6s ease-in-out infinite alternate;
+            box-shadow: 0 8px 30px rgba(255,20,147,0.5);
+        }
+        @keyframes shimmer {
+            0%   { background-position: 0%   center; }
+            100% { background-position: 200% center; }
+        }
+        @keyframes popPulse {
+            from { transform: scale(1);    box-shadow: 0 8px 25px rgba(255,20,147,0.45); }
+            to   { transform: scale(1.06); box-shadow: 0 8px 55px rgba(255,20,147,0.9); }
+        }
+
+        /* ══════════════════════════════════
+           SCREEN 1 — PARTIKEL
+        ══════════════════════════════════ */
+        #s1 { z-index: 100; background: #06000f; }
+        #cv { position: absolute; inset: 0; display: block; }
+
+        #btnKartu {
+            position: absolute;
+            bottom: 52px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            padding: 16px 46px;
+            font-size: clamp(15px, 4vw, 19px);
+            font-weight: 800;
+            color: #fff;
+            background: linear-gradient(135deg, #ff1493, #ff69b4);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            white-space: nowrap;
+            letter-spacing: 0.3px;
+        }
+        #btnKartu.show   { display: block; }
+        #btnKartu.fadein {
+            opacity: 1;
+            animation: kartuAnim 1.5s ease-in-out infinite alternate;
+        }
+        @keyframes kartuAnim {
+            from { box-shadow: 0 0 20px rgba(255,20,147,0.5); transform: translateX(-50%) scale(1);    }
+            to   { box-shadow: 0 0 55px rgba(255,20,147,1);   transform: translateX(-50%) scale(1.08); }
+        }
+
+        /* ══════════════════════════════════
+           SCREEN 2 — KARTU UCAPAN
+        ══════════════════════════════════ */
+        #s2 {
+            z-index: 200;
+            background: radial-gradient(ellipse at 50% 30%, #120028 0%, #06000f 80%);
+            padding: 20px;
+        }
+
+        .card {
+            background: linear-gradient(160deg, #17003a 0%, #23005a 60%, #17003a 100%);
+            border: 1px solid rgba(255,20,147,0.25);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 420px;
+            max-height: 86vh;
+            box-shadow:
+                0 0 0 1px rgba(255,105,180,0.08),
+                0 0 60px rgba(255,20,147,0.15),
+                0 20px 60px rgba(0,0,0,0.7);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 32px 26px;
+            gap: 14px;
+            overflow-y: auto;
+            transform: scale(0.25) translateY(40px);
+            opacity: 0;
+            transition: transform 0.95s cubic-bezier(0.34,1.4,0.64,1), opacity 0.6s ease;
+        }
+        .card.zoom { transform: scale(1) translateY(0); opacity: 1; }
+
+        /* ══ ANIMASI KUE ══ */
+        .cake-wrap {
+            position: relative;
+            width: 160px;
+            height: 170px;
+            flex-shrink: 0;
+            animation: cakeFloat 3s ease-in-out infinite;
+        }
+        @keyframes cakeFloat {
+            0%,100% { transform: translateY(0);    }
+            50%      { transform: translateY(-8px); }
+        }
+
+        /* Piring / bayangan */
+        .cake-shadow {
+            position: absolute;
+            bottom: -8px; left: 50%;
+            transform: translateX(-50%);
+            width: 110px; height: 14px;
+            background: rgba(0,0,0,0.35);
+            border-radius: 50%;
+            filter: blur(5px);
+            animation: shadowPulse 3s ease-in-out infinite;
+        }
+        @keyframes shadowPulse {
+            0%,100% { transform: translateX(-50%) scaleX(1);    opacity:.35; }
+            50%      { transform: translateX(-50%) scaleX(0.75); opacity:.18; }
+        }
+
+        /* Layer bawah kue */
+        .cake-base {
+            position: absolute;
+            bottom: 10px; left: 50%;
+            transform: translateX(-50%);
+            width: 130px; height: 52px;
+            background: linear-gradient(180deg, #ff85c1 0%, #ff1493 100%);
+            border-radius: 8px 8px 12px 12px;
+            box-shadow: 0 4px 15px rgba(255,20,147,0.5);
+            overflow: hidden;
+        }
+        /* Stripe dekorasi layer bawah */
+        .cake-base::before {
+            content: '';
+            position: absolute;
+            top: 14px; left: 0; right: 0; height: 3px;
+            background: rgba(255,255,255,0.35);
+            box-shadow: 0 10px 0 rgba(255,255,255,0.2);
+        }
+        /* Krim bawah */
+        .cake-base::after {
+            content: '';
+            position: absolute;
+            top: -7px; left: -5px; right: -5px; height: 16px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow:
+                20px  0   0 #fff,
+                40px  0   0 #fff,
+                60px  0   0 #fff,
+                80px  0   0 #fff,
+                100px 0   0 #fff,
+                10px  0   0 #fff,
+                30px  0   0 #fff,
+                50px  0   0 #fff,
+                70px  0   0 #fff,
+                90px  0   0 #fff,
+                110px 0   0 #fff;
+        }
+
+        /* Layer atas kue */
+        .cake-top {
+            position: absolute;
+            bottom: 58px; left: 50%;
+            transform: translateX(-50%);
+            width: 108px; height: 42px;
+            background: linear-gradient(180deg, #ff69b4 0%, #e0007a 100%);
+            border-radius: 6px 6px 0 0;
+            box-shadow: 0 -2px 10px rgba(255,20,147,0.3);
+            overflow: hidden;
+        }
+        .cake-top::before {
+            content: '';
+            position: absolute;
+            top: 12px; left: 0; right: 0; height: 2.5px;
+            background: rgba(255,255,255,0.3);
+            box-shadow: 0 8px 0 rgba(255,255,255,0.15);
+        }
+        /* Krim atas */
+        .cake-top::after {
+            content: '';
+            position: absolute;
+            top: -7px; left: -5px; right: -5px; height: 15px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow:
+                18px 0 0 #fff,
+                36px 0 0 #fff,
+                54px 0 0 #fff,
+                72px 0 0 #fff,
+                90px 0 0 #fff,
+                9px  0 0 #fff,
+                27px 0 0 #fff,
+                45px 0 0 #fff,
+                63px 0 0 #fff,
+                81px 0 0 #fff;
+        }
+
+        /* Lilin-lilin */
+        .candles {
+            position: absolute;
+            bottom: 99px; left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 14px;
+        }
+        .candle {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .candle-body {
+            width: 10px; height: 26px;
+            border-radius: 3px 3px 2px 2px;
+        }
+        .candle:nth-child(1) .candle-body { background: linear-gradient(180deg,#fff176,#ffd600); }
+        .candle:nth-child(2) .candle-body { background: linear-gradient(180deg,#80deea,#00acc1); }
+        .candle:nth-child(3) .candle-body { background: linear-gradient(180deg,#f48fb1,#e91e8c); }
+        .candle:nth-child(4) .candle-body { background: linear-gradient(180deg,#a5d6a7,#43a047); }
+        .candle:nth-child(5) .candle-body { background: linear-gradient(180deg,#ce93d8,#8e24aa); }
+
+        /* Api lilin */
+        .flame {
+            width: 10px; height: 16px;
+            margin-bottom: -1px;
+            position: relative;
+        }
+        .flame::before {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 50%;
+            transform: translateX(-50%);
+            width: 8px; height: 14px;
+            background: radial-gradient(ellipse at 50% 80%, #fff 0%, #ffe066 30%, #ff9800 65%, transparent 100%);
+            border-radius: 50% 50% 30% 30%;
+            animation: flameDance var(--fd, 0.6s) ease-in-out infinite alternate;
+        }
+        .flame::after {
+            content: '';
+            position: absolute;
+            bottom: 2px; left: 50%;
+            transform: translateX(-50%);
+            width: 4px; height: 8px;
+            background: radial-gradient(ellipse, #fff 0%, rgba(255,255,255,0) 100%);
+            border-radius: 50%;
+            animation: flameDance var(--fd, 0.6s) ease-in-out infinite alternate-reverse;
+        }
+        @keyframes flameDance {
+            0%   { transform: translateX(-50%) scaleX(1)    scaleY(1)    rotate(-4deg); }
+            100% { transform: translateX(-50%) scaleX(0.85) scaleY(1.12) rotate(4deg);  }
+        }
+        /* Cahaya dari api */
+        .flame-glow {
+            position: absolute;
+            bottom: 2px; left: 50%;
+            transform: translateX(-50%);
+            width: 22px; height: 22px;
+            border-radius: 50%;
+            background: rgba(255,200,0,0.25);
+            filter: blur(5px);
+            animation: glowPulse 0.6s ease-in-out infinite alternate;
+        }
+        @keyframes glowPulse {
+            from { opacity: 0.4; transform: translateX(-50%) scale(0.9); }
+            to   { opacity: 0.9; transform: translateX(-50%) scale(1.2); }
+        }
+
+        /* Bintik dekorasi pada kue */
+        .cake-dots {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+        .cake-dot {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.55);
+        }
+
+        /* Sparkle di sekitar kue */
+        .sparkles {
+            position: absolute;
+            inset: -20px;
+            pointer-events: none;
+        }
+        .sparkle {
+            position: absolute;
+            color: #ffd700;
+            font-size: 14px;
+            animation: sparkleSpin var(--ss, 2s) linear infinite var(--sd, 0s);
+            opacity: 0;
+        }
+        @keyframes sparkleSpin {
+            0%   { opacity: 0; transform: scale(0) rotate(0deg);   }
+            20%  { opacity: 1; transform: scale(1) rotate(90deg);  }
+            80%  { opacity: 1; transform: scale(1) rotate(270deg); }
+            100% { opacity: 0; transform: scale(0) rotate(360deg); }
+        }
+
+        .card-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff1493, #c2006b);
+            color: #fff;
+            font-size: clamp(10px, 2.5vw, 12px);
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 5px 16px;
+            border-radius: 20px;
+            box-shadow: 0 0 15px rgba(255,20,147,0.4);
+        }
+
+        .card h1 {
+            font-size: clamp(1.5rem, 5.5vw, 2rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff, #ffb6c1, #ff69b4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .card-line {
+            width: 50px; height: 3px;
+            background: linear-gradient(90deg, transparent, #ff1493, transparent);
+            border-radius: 2px;
+            flex-shrink: 0;
+        }
+
+        .card p {
+            font-size: clamp(0.86rem, 2.7vw, 0.98rem);
+            line-height: 1.75;
+            color: #d4b8f0;
+        }
+
+        .card .verse {
+            background: rgba(255,20,147,0.07);
+            border: 1px solid rgba(255,20,147,0.2);
+            border-left: 4px solid #ff1493;
+            border-radius: 12px;
+            padding: 14px 16px;
+            font-style: italic;
+            font-size: clamp(0.8rem, 2.3vw, 0.9rem);
+            color: #b89ee0;
+            text-align: left;
+            width: 100%;
+        }
+        .card .verse strong { color: #ff69b4; font-style: normal; }
+
+        .card .from {
+            font-size: clamp(0.8rem, 2.2vw, 0.88rem);
+            color: #7a5fa0;
+        }
+
+        #btnHadiah {
+            padding: 14px 0;
+            font-size: clamp(0.88rem, 3vw, 1rem);
+            font-weight: 800;
+            color: #fff;
+            background: linear-gradient(135deg, #ff1493, #ff69b4);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+            max-width: 270px;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            letter-spacing: 0.3px;
+        }
+        #btnHadiah.show {
+            opacity: 1;
+            animation: hadPop 1.5s ease-in-out infinite alternate;
+        }
+        @keyframes hadPop {
+            from { box-shadow: 0 6px 20px rgba(255,20,147,0.4); transform: scale(1);    }
+            to   { box-shadow: 0 6px 45px rgba(255,20,147,0.9); transform: scale(1.05); }
+        }
+
+        /* ── Progress bar lagu ── */
+        .song-bar-wrap {
+            width: 100%;
+            max-width: 270px;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+        .song-bar-wrap.show { display: flex; }
+        .song-bar-wrap.fadein { opacity: 1; }
+
+        .song-label {
+            font-size: 12px;
+            color: #a080c0;
+            letter-spacing: 1px;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .song-label .note-anim {
+            display: inline-block;
+            animation: noteBounce 0.6s ease-in-out infinite alternate;
+        }
+        @keyframes noteBounce {
+            from { transform: translateY(0);   }
+            to   { transform: translateY(-3px); }
+        }
+
+        .song-bar-outer {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .song-bar-inner {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff1493, #ff69b4, #c084fc);
+            border-radius: 3px;
+            transition: width 0.3s linear;
+        }
+
+        .song-countdown {
+            font-size: 12px;
+            color: #7a5fa0;
+        }
+
+        /* ── Row tombol kartu ── */
+        .card-btns {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            max-width: 270px;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+        .card-btns.show { opacity: 1; }
+
+        #btnReplay {
+            padding: 10px 0;
+            font-size: clamp(0.8rem, 2.5vw, 0.88rem);
+            font-weight: 700;
+            color: #ff69b4;
+            background: transparent;
+            border: 1.5px solid rgba(255,105,180,0.4);
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+            letter-spacing: 0.3px;
+            transition: all 0.25s ease;
+        }
+        #btnReplay:hover, #btnReplay:active {
+            background: rgba(255,20,147,0.1);
+            border-color: #ff1493;
+            color: #fff;
+        }
+
+        /* ══════════════════════════════════
+           SCREEN 2.5 — MINI GAME
+        ══════════════════════════════════ */
+        #s25 {
+            z-index: 180;
+            background: radial-gradient(ellipse at 50% 30%, #0d001f 0%, #06000f 80%);
+            flex-direction: column;
+            gap: 0;
+            overflow: hidden;
+        }
+
+        .game-hud {
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 20px 10px;
+            background: linear-gradient(180deg, rgba(6,0,15,0.95) 0%, transparent 100%);
+        }
+
+        .game-hud-left { display: flex; flex-direction: column; gap: 2px; }
+
+        .game-score-label {
+            font-size: 11px;
+            color: #7a5fa0;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .game-score-val {
+            font-size: clamp(22px, 6vw, 30px);
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff, #ff69b4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+
+        .game-target-badge {
+            font-size: 12px;
+            color: #a080c0;
+            font-weight: 600;
+        }
+        .game-target-badge b { color: #ff69b4; }
+
+        .game-hud-right { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+
+        .game-timer-label {
+            font-size: 11px;
+            color: #7a5fa0;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .game-timer-val {
+            font-size: clamp(22px, 6vw, 30px);
+            font-weight: 900;
+            color: #fff;
+            line-height: 1;
+        }
+        .game-timer-val.urgent { color: #ff1493; animation: urgentPulse 0.4s ease-in-out infinite alternate; }
+        @keyframes urgentPulse {
+            from { opacity: 1; }
+            to   { opacity: 0.4; }
+        }
+
+        /* Progress bar skor */
+        .game-progress-wrap {
+            position: absolute;
+            top: 70px; left: 16px; right: 16px;
+            z-index: 10;
+            height: 7px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .game-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff1493, #ff69b4, #c084fc);
+            border-radius: 4px;
+            transition: width 0.2s ease;
+        }
+
+        /* Canvas game */
+        #gameCanvas {
+            position: absolute;
+            inset: 0;
+            display: block;
+            touch-action: none;
+        }
+
+        /* Overlay hasil game */
+        #gameOverlay {
+            position: absolute;
+            inset: 0;
+            z-index: 20;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            background: rgba(6,0,15,0.88);
+            backdrop-filter: blur(6px);
+            text-align: center;
+            padding: 30px 24px;
+        }
+        #gameOverlay.show { display: flex; }
+
+        .go-emoji { font-size: 64px; animation: goEmojiBounce 0.8s ease-in-out infinite alternate; }
+        @keyframes goEmojiBounce {
+            from { transform: scale(1);    }
+            to   { transform: scale(1.12); }
+        }
+
+        .go-title {
+            font-size: clamp(22px, 6vw, 32px);
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff, #ff69b4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .go-score {
+            font-size: clamp(15px, 4vw, 18px);
+            color: #d4b8f0;
+            line-height: 1.6;
+        }
+
+        .go-bonus {
+            background: linear-gradient(135deg, #ff1493, #c2006b);
+            border-radius: 14px;
+            padding: 12px 22px;
+            font-size: clamp(14px, 3.5vw, 16px);
+            font-weight: 800;
+            color: #fff;
+            box-shadow: 0 0 25px rgba(255,20,147,0.5);
+            animation: bonusPulse 1.2s ease-in-out infinite alternate;
+        }
+        @keyframes bonusPulse {
+            from { box-shadow: 0 0 15px rgba(255,20,147,0.4); transform: scale(1);    }
+            to   { box-shadow: 0 0 40px rgba(255,20,147,0.9); transform: scale(1.04); }
+        }
+
+        .go-fail {
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 14px;
+            padding: 12px 22px;
+            font-size: clamp(13px, 3.3vw, 15px);
+            color: #a080c0;
+        }
+
+        .go-btns { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 260px; }
+
+        .go-btn-main {
+            padding: 15px 0;
+            font-size: clamp(15px, 4vw, 18px);
+            font-weight: 800;
+            color: #fff;
+            background: linear-gradient(135deg, #ff1493, #ff69b4);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 6px 25px rgba(255,20,147,0.5);
+        }
+
+        .go-btn-retry {
+            padding: 11px 0;
+            font-size: clamp(13px, 3.3vw, 15px);
+            font-weight: 700;
+            color: #ff69b4;
+            background: transparent;
+            border: 1.5px solid rgba(255,105,180,0.35);
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.2s;
+        }
+        .go-btn-retry:active { background: rgba(255,20,147,0.1); }
+        #s3 {
+            z-index: 150;
+            background: radial-gradient(ellipse at 50% 35%, #250010 0%, #06000f 75%);
+            overflow-y: auto;
+            padding: 22px 16px 72px;
+            gap: 11px;
+        }
+
+        .wheel-header {
+            text-align: center;
+        }
+        .wheel-header h1 {
+            font-size: clamp(18px, 5.2vw, 27px);
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff 30%, #ffb6c1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: none;
+            filter: drop-shadow(0 0 15px rgba(255,20,147,0.5));
+        }
+        .wheel-header p {
+            font-size: 14px;
+            color: #a080c0;
+            margin-top: 4px;
+        }
+        .wheel-header p b { color: #ff69b4; font-size: 18px; }
+
+        .wheel-wrap {
+            position: relative;
+            width: min(290px, 80vw);
+            height: min(290px, 80vw);
+            flex-shrink: 0;
+        }
+
+        /* Cincin luar roda */
+        .wheel-ring {
+            position: absolute;
+            inset: -8px;
+            border-radius: 50%;
+            background: conic-gradient(#ff1493, #ff69b4, #c2006b, #ff1493);
+            animation: ringRotate 4s linear infinite;
+            z-index: 0;
+        }
+        @keyframes ringRotate { to { transform: rotate(360deg); } }
+        .wheel-ring-inner {
+            position: absolute;
+            inset: 3px;
+            border-radius: 50%;
+            background: #06000f;
+            z-index: 1;
+        }
+
+        .pointer {
+            position: absolute;
+            top: -18px; left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+            filter: drop-shadow(0 0 8px #ff1493);
+        }
+        .pointer svg { display: block; }
+
+        #wc {
+            position: relative;
+            z-index: 2;
+            width: 100%; height: 100%;
+            border-radius: 50%;
+            box-shadow: 0 0 30px rgba(255,20,147,0.6), 0 0 60px rgba(255,20,147,0.2);
+            transition: transform 5s cubic-bezier(0.17, 0.67, 0.12, 1);
+            display: block;
+        }
+
+        #spinBtn {
+            padding: 15px 42px;
+            font-size: clamp(15px, 4vw, 19px);
+            font-weight: 800;
+            color: #fff;
+            background: linear-gradient(135deg, #ff1493, #ff69b4);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 25px rgba(255,20,147,0.5);
+            transition: transform 0.12s;
+            flex-shrink: 0;
+            letter-spacing: 0.3px;
+        }
+        #spinBtn:active   { transform: scale(0.93); }
+        #spinBtn:disabled {
+            background: #333;
+            color: #666;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        #waBtn {
+            display: none;
+            padding: 15px 34px;
+            font-size: clamp(14px, 3.5vw, 17px);
+            font-weight: 800;
+            color: #fff;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            flex-shrink: 0;
+            letter-spacing: 0.3px;
+            animation: waPop 1.5s ease-in-out infinite alternate;
+        }
+        @keyframes waPop {
+            from { box-shadow: 0 6px 20px rgba(37,211,102,0.4); transform: scale(1);    }
+            to   { box-shadow: 0 6px 45px rgba(37,211,102,0.9); transform: scale(1.06); }
+        }
+
+        #resultTxt {
+            font-size: clamp(13px, 3.5vw, 16px);
+            font-weight: 700;
+            color: #ffb6c1;
+            text-align: center;
+            min-height: 60px;
+            line-height: 1.65;
+            padding: 0 10px;
+            flex-shrink: 0;
+            filter: drop-shadow(0 0 8px rgba(255,20,147,0.4));
+        }
+
+        /* Hadiah badge di tengah roda */
+        .prize-highlight {
+            background: linear-gradient(135deg, #ff1493, #c2006b);
+            border-radius: 12px;
+            padding: 10px 18px;
+            font-size: clamp(13px, 3.3vw, 15px);
+            font-weight: 800;
+            color: #fff;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(255,20,147,0.4);
+            flex-shrink: 0;
+            display: none;
+        }
+        .prize-highlight.show { display: block; }
+
+        /* ══════════════════════════════════
+           WATERMARK
+        ══════════════════════════════════ */
+        .wm {
+            position: fixed; bottom: 8px; width: 100%;
+            text-align: center;
+            color: rgba(255,255,255,0.18);
+            font-size: 10px; font-weight: 700;
+            letter-spacing: 2.5px; pointer-events: none; z-index: 9999;
+        }
+    </style>
+</head>
+<body>
+
+<div class="wm">MADE BY BANG CODING</div>
+
+<!-- ══ S0: SPLASH ══ -->
+<div id="s0" class="screen">
+    <div id="confettiBg"></div>
+    <div class="splash-badge">🎂</div>
+    <div class="splash-title">Happy Birthday<br>Angie!</div>
+    <div class="splash-sub">Ada kejutan spesial buat kamu ✨</div>
+    <button id="btnMulai">Buka Kejutan 🎁</button>
+</div>
+
+<!-- ══ S1: PARTIKEL ══ -->
+<div id="s1" class="screen hidden gone">
+    <canvas id="cv"></canvas>
+    <button id="btnKartu">Buka Kartu Ucapan 💌</button>
+</div>
+
+<!-- ══ S2: KARTU ══ -->
+<div id="s2" class="screen hidden gone">
+    <div class="card" id="card">
+        <!-- ══ KUE ANIMASI CSS ══ -->
+        <div class="cake-wrap" id="cakeWrap">
+            <div class="sparkles" id="sparkles"></div>
+            <div class="cake-shadow"></div>
+
+            <!-- Lilin 5 biji -->
+            <div class="candles">
+                <div class="candle">
+                    <div class="flame-glow"></div>
+                    <div class="flame" style="--fd:0.55s"></div>
+                    <div class="candle-body"></div>
+                </div>
+                <div class="candle">
+                    <div class="flame-glow"></div>
+                    <div class="flame" style="--fd:0.7s"></div>
+                    <div class="candle-body"></div>
+                </div>
+                <div class="candle">
+                    <div class="flame-glow"></div>
+                    <div class="flame" style="--fd:0.5s"></div>
+                    <div class="candle-body"></div>
+                </div>
+                <div class="candle">
+                    <div class="flame-glow"></div>
+                    <div class="flame" style="--fd:0.65s"></div>
+                    <div class="candle-body"></div>
+                </div>
+                <div class="candle">
+                    <div class="flame-glow"></div>
+                    <div class="flame" style="--fd:0.45s"></div>
+                    <div class="candle-body"></div>
+                </div>
+            </div>
+
+            <!-- Layer atas -->
+            <div class="cake-top">
+                <div class="cake-dots" id="dotsTop"></div>
+            </div>
+
+            <!-- Layer bawah -->
+            <div class="cake-base">
+                <div class="cake-dots" id="dotsBase"></div>
+            </div>
+        </div>
+        <div class="card-tag">✦ Spesial Buat Kamu ✦</div>
+        <h1>Happy Birthday,<br>Angie!</h1>
+        <div class="card-line"></div>
+        <p>
+            Selamat ulang tahun! 🎊<br>
+            Semoga hari spesialmu penuh kebahagiaan,<br>
+            dan semua impianmu jadi kenyataan.
+        </p>
+        <div class="verse">
+            <strong>Amsal 9:11 —</strong><br>
+            "Karena oleh aku umurmu diperpanjang,<br>
+            dan tahun-tahun hidupmu ditambah."
+        </div>
+        <p class="from">— Dari Temanmu yang baik hati 😇 —</p>
+
+        <!-- Progress bar lagu -->
+        <div class="song-bar-wrap" id="songBarWrap">
+            <div class="song-label">
+                <span class="note-anim">🎵</span>
+                Happy Birthday to You...
+                <span class="note-anim" style="animation-delay:0.3s">🎶</span>
+            </div>
+            <div class="song-bar-outer">
+                <div class="song-bar-inner" id="songBar"></div>
+            </div>
+            <div class="song-countdown" id="songCountdown">Otomatis lanjut setelah lagu selesai</div>
+        </div>
+
+        <!-- Tombol setelah lagu selesai -->
+        <div class="card-btns" id="cardBtns">
+            <button id="btnHadiah">Ambil Hadiahmu 🎁</button>
+            <button id="btnReplay">🔁 Putar Lagu Lagi</button>
+        </div>
+    </div>
+</div>
+
+<!-- ══ S2.5: MINI GAME ══ -->
+<div id="s25" class="screen hidden gone">
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- HUD atas -->
+    <div class="game-hud">
+        <div class="game-hud-left">
+            <div class="game-score-label">Skor</div>
+            <div class="game-score-val" id="gameScore">0</div>
+            <div class="game-target-badge">Target: <b>50</b> poin</div>
+        </div>
+        <div class="game-hud-right">
+            <div class="game-timer-label">Waktu</div>
+            <div class="game-timer-val" id="gameTimer">30</div>
+        </div>
+    </div>
+
+    <!-- Progress bar skor -->
+    <div class="game-progress-wrap">
+        <div class="game-progress-bar" id="gameProgressBar"></div>
+    </div>
+
+    <!-- Overlay hasil -->
+    <div id="gameOverlay">
+        <div class="go-emoji" id="goEmoji">🎉</div>
+        <div class="go-title" id="goTitle">Berhasil!</div>
+        <div class="go-score" id="goScore"></div>
+        <div id="goBonus" class="go-bonus" style="display:none">🎯 +1 Spin Bonus Unlocked!</div>
+        <div id="goFail" class="go-fail" style="display:none">Kurang dikit! Coba lagi atau langsung ke hadiah.</div>
+        <div class="go-btns">
+            <button class="go-btn-main" id="goBtnMain">Ke Hadiah 🎁</button>
+            <button class="go-btn-retry" id="goBtnRetry">🔄 Main Lagi</button>
+        </div>
+    </div>
+</div>
+
+<!-- ══ S3: SPIN WHEEL ══ -->
+<div id="s3" class="screen hidden gone">
+    <div class="wheel-header">
+        <h1>🎡 Putar Roda Keberuntungan!</h1>
+        <p>Kesempatan tersisa: <b id="chancesLeft">2</b></p>
+    </div>
+
+    <div class="wheel-wrap">
+        <!-- Pointer segitiga -->
+        <div class="pointer">
+            <svg width="32" height="36" viewBox="0 0 32 36">
+                <polygon points="16,36 0,0 32,0" fill="white" opacity="0.95"/>
+                <polygon points="16,28 4,4 28,4"  fill="#ff1493" opacity="0.6"/>
+            </svg>
+        </div>
+        <!-- Cincin berputar -->
+        <div class="wheel-ring"></div>
+        <div class="wheel-ring-inner"></div>
+        <canvas id="wc" width="500" height="500"></canvas>
+    </div>
+
+    <button id="spinBtn">🎯 Putar Sekarang!</button>
+    <button id="waBtn">📲 Pilih Hadiah via WA</button>
+    <div id="resultTxt">Semoga beruntung, Angie! 🍀</div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════
+   HELPERS
+══════════════════════════════════════════════════ */
+function show(id, delay) {
+    setTimeout(() => {
+        const el = document.getElementById(id);
+        el.classList.remove('gone');
+        requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('hidden')));
+    }, delay || 0);
+}
+function hide(id, after) {
+    const el = document.getElementById(id);
+    el.classList.add('hidden');
+    setTimeout(() => el.classList.add('gone'), after || 800);
+}
+
+/* ══════════════════════════════════════════════════
+   ANIMASI KUE — SPARKLE & DOTS
+══════════════════════════════════════════════════ */
+(function buildCake() {
+    /* Sparkle bintang di sekitar kue */
+    const sp   = document.getElementById('sparkles');
+    const syms = ['✦','✧','★','⋆','✶','✸'];
+    const pos  = [
+        {top:'5%',  left:'2%'},  {top:'10%', left:'88%'},
+        {top:'30%', left:'-5%'}, {top:'28%', left:'96%'},
+        {top:'60%', left:'0%'},  {top:'55%', left:'92%'},
+        {top:'80%', left:'8%'},  {top:'75%', left:'85%'},
+        {top:'15%', left:'45%'}, {top:'50%', left:'50%'},
+    ];
+    pos.forEach((p, i) => {
+        const el = document.createElement('div');
+        el.className = 'sparkle';
+        el.innerText = syms[i % syms.length];
+        el.style.cssText = `top:${p.top};left:${p.left};`+
+            `--ss:${(Math.random()*1.5+1.5).toFixed(1)}s;`+
+            `--sd:-${(Math.random()*2).toFixed(1)}s;`+
+            `font-size:${Math.random()<0.4?18:12}px;`+
+            `color:${['#ffd700','#ff69b4','#fff','#ff1493','#a78bfa'][i%5]};`;
+        sp.appendChild(el);
+    });
+
+    /* Titik-titik dekorasi pada layer kue */
+    function addDots(containerId, count, w, h) {
+        const wrap = document.getElementById(containerId);
+        if (!wrap) return;
+        const clrs = ['rgba(255,255,255,0.6)','rgba(255,200,220,0.7)','rgba(255,255,150,0.5)'];
+        for (let i = 0; i < count; i++) {
+            const d = document.createElement('div');
+            d.className = 'cake-dot';
+            const sz = Math.random()*5+3;
+            d.style.cssText = `width:${sz}px;height:${sz}px;`+
+                `left:${Math.random()*80+5}%;top:${Math.random()*60+15}%;`+
+                `background:${clrs[Math.floor(Math.random()*clrs.length)]};`;
+            wrap.appendChild(d);
+        }
+    }
+    addDots('dotsTop', 6, 108, 42);
+    addDots('dotsBase', 10, 130, 52);
+})();
+(function buildConfetti() {
+    const wrap  = document.getElementById('confettiBg');
+    const clrs  = ['#ff1493','#ff69b4','#c2006b','#fff','#ffb6c1','#a855f7','#f0abfc'];
+    for (let i = 0; i < 55; i++) {
+        const s = document.createElement('div');
+        s.className = 'conf';
+        s.style.cssText = `
+            left:${Math.random()*100}%;
+            top:-20px;
+            background:${clrs[Math.floor(Math.random()*clrs.length)]};
+            transform:rotate(${Math.random()*360}deg);
+            --d:${(Math.random()*5+4).toFixed(1)}s;
+            --dl:-${(Math.random()*6).toFixed(1)}s;
+        `;
+        wrap.appendChild(s);
+    }
+})();
+
+/* ══════════════════════════════════════════════════
+   AUDIO ENGINE
+══════════════════════════════════════════════════ */
+let AC;
+function initAudio() {
+    if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === 'suspended') AC.resume();
+}
+
+/* Master volume/compressor biar semua suara balance */
+function getMaster() {
+    if (!AC) return null;
+    if (!AC._master) {
+        const comp = AC.createDynamicsCompressor();
+        comp.threshold.value = -18;
+        comp.ratio.value     = 4;
+        comp.connect(AC.destination);
+        AC._master = comp;
+    }
+    return AC._master;
+}
+
+/* ── Klik tombol: pop ringan ── */
+function sfxClick() {
+    if (!AC) return;
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(600, AC.currentTime);
+    o.frequency.exponentialRampToValueAtTime(300, AC.currentTime + 0.08);
+    g.gain.setValueAtTime(0.18, AC.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, AC.currentTime + 0.08);
+    o.connect(g); g.connect(getMaster());
+    o.start(); o.stop(AC.currentTime + 0.08);
+}
+
+/* ── Ting transisi animasi partikel ── */
+function ting() {
+    if (!AC) return;
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(880, AC.currentTime);
+    o.frequency.exponentialRampToValueAtTime(110, AC.currentTime + 0.5);
+    g.gain.setValueAtTime(0.22, AC.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, AC.currentTime + 0.5);
+    o.connect(g); g.connect(getMaster());
+    o.start(); o.stop(AC.currentTime + 0.5);
+}
+
+/* ── Tik jarum roda — satu klik per sektor ── */
+function sfxTick() {
+    if (!AC) return;
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = 'triangle';
+    o.frequency.setValueAtTime(900, AC.currentTime);
+    o.frequency.exponentialRampToValueAtTime(400, AC.currentTime + 0.04);
+    g.gain.setValueAtTime(0.28, AC.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, AC.currentTime + 0.05);
+    o.connect(g); g.connect(getMaster());
+    o.start(); o.stop(AC.currentTime + 0.06);
+}
+
+/* ── Suara roda berputar: tik makin lambat selama 5 detik ── */
+let _tickTimers = [];
+function sfxWheelSpin(duration) {
+    if (!AC) return;
+    _tickTimers.forEach(t => clearTimeout(t));
+    _tickTimers = [];
+
+    /* Roda putar 5×360° = 1800°, ~30 sektor dilewati
+       Interval awal cepat (60ms), makin lambat (500ms) seiring waktu */
+    let elapsed = 0;
+    let interval = 60; // ms awal
+    const end    = duration - 200; // berhenti dikit sebelum animasi habis
+
+    function scheduleTick() {
+        if (elapsed >= end) return;
+        const t = setTimeout(() => {
+            sfxTick();
+            elapsed  += interval;
+            /* Ease-out: makin lama interval makin lambat */
+            interval  = 60 + (elapsed / end) * 480;
+            scheduleTick();
+        }, interval);
+        _tickTimers.push(t);
+    }
+    scheduleTick();
+}
+
+/* ── Stop suara roda ── */
+function sfxWheelStop() {
+    _tickTimers.forEach(t => clearTimeout(t));
+    _tickTimers = [];
+}
+
+/* ── Fanfare hadiah biasa (Spin 1: THR) ── */
+function sfxWin() {
+    if (!AC) return;
+    /* Nada naik: C5 E5 G5 C6 */
+    const notes  = [523, 659, 784, 1047];
+    const delays = [0,   0.12, 0.24, 0.38];
+    notes.forEach((freq, i) => {
+        const o = AC.createOscillator(), g = AC.createGain();
+        o.type = 'square';
+        o.frequency.setValueAtTime(freq, AC.currentTime + delays[i]);
+        g.gain.setValueAtTime(0, AC.currentTime + delays[i]);
+        g.gain.linearRampToValueAtTime(0.18, AC.currentTime + delays[i] + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.001, AC.currentTime + delays[i] + 0.28);
+        o.connect(g); g.connect(getMaster());
+        o.start(AC.currentTime + delays[i]);
+        o.stop(AC.currentTime + delays[i] + 0.3);
+    });
+    /* Tambah shimmer */
+    setTimeout(() => {
+        const o2 = AC.createOscillator(), g2 = AC.createGain();
+        o2.type = 'sine';
+        o2.frequency.setValueAtTime(1400, AC.currentTime);
+        o2.frequency.exponentialRampToValueAtTime(2200, AC.currentTime + 0.4);
+        g2.gain.setValueAtTime(0.1, AC.currentTime);
+        g2.gain.exponentialRampToValueAtTime(0.001, AC.currentTime + 0.4);
+        o2.connect(g2); g2.connect(getMaster());
+        o2.start(); o2.stop(AC.currentTime + 0.4);
+    }, 400);
+}
+
+/* ── JACKPOT (Spin 2): fanfare panjang + ledakan ── */
+function sfxJackpot() {
+    if (!AC) return;
+
+    /* Fanfare: akord naik lalu tutup */
+    const seq = [
+        {f:[523,659,784],    t:0},
+        {f:[587,740,880],    t:0.18},
+        {f:[659,830,988],    t:0.36},
+        {f:[784,988,1175],   t:0.54},
+        {f:[1047,1319,1568], t:0.78},
+    ];
+    seq.forEach(({f, t}) => {
+        f.forEach(freq => {
+            const o = AC.createOscillator(), g = AC.createGain();
+            o.type = 'square';
+            o.frequency.setValueAtTime(freq, AC.currentTime + t);
+            g.gain.setValueAtTime(0, AC.currentTime + t);
+            g.gain.linearRampToValueAtTime(0.12, AC.currentTime + t + 0.03);
+            g.gain.exponentialRampToValueAtTime(0.001, AC.currentTime + t + 0.3);
+            o.connect(g); g.connect(getMaster());
+            o.start(AC.currentTime + t);
+            o.stop(AC.currentTime + t + 0.32);
+        });
+    });
+
+    /* Ledakan noise bertubi-tubi */
+    for (let i = 0; i < 8; i++) {
+        setTimeout(() => boom(), i * 260);
+    }
+
+    /* Shimmer berkelanjutan */
+    for (let i = 0; i < 5; i++) {
+        setTimeout(() => {
+            if (!AC) return;
+            const o = AC.createOscillator(), g = AC.createGain();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(1200 + Math.random()*800, AC.currentTime);
+            o.frequency.exponentialRampToValueAtTime(2500 + Math.random()*500, AC.currentTime + 0.5);
+            g.gain.setValueAtTime(0.08, AC.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.001, AC.currentTime + 0.5);
+            o.connect(g); g.connect(getMaster());
+            o.start(); o.stop(AC.currentTime + 0.5);
+        }, i * 180);
+    }
+}
+
+/* ── Boom noise (kembang api partikel) ── */
+function boom() {
+    if (!AC) return;
+    const n = Math.floor(AC.sampleRate * 0.32);
+    const b = AC.createBuffer(1, n, AC.sampleRate);
+    const d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    const s = AC.createBufferSource(); s.buffer = b;
+    const f = AC.createBiquadFilter(); f.type = 'lowpass';
+    f.frequency.setValueAtTime(900, AC.currentTime);
+    f.frequency.exponentialRampToValueAtTime(70, AC.currentTime + 0.32);
+    const g = AC.createGain();
+    g.gain.setValueAtTime(0.38, AC.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, AC.currentTime + 0.32);
+    s.connect(f); f.connect(g); g.connect(getMaster()); s.start();
+}
+
+/* ── Suara muncul kartu: whoosh ── */
+function sfxWhoosh() {
+    if (!AC) return;
+    const n = Math.floor(AC.sampleRate * 0.4);
+    const b = AC.createBuffer(1, n, AC.sampleRate);
+    const d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i/n);
+    const s  = AC.createBufferSource(); s.buffer = b;
+    const f  = AC.createBiquadFilter(); f.type = 'highpass';
+    f.frequency.setValueAtTime(800, AC.currentTime);
+    f.frequency.exponentialRampToValueAtTime(3000, AC.currentTime + 0.3);
+    const g = AC.createGain();
+    g.gain.setValueAtTime(0.15, AC.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, AC.currentTime + 0.4);
+    s.connect(f); f.connect(g); g.connect(getMaster()); s.start();
+}
+
+/* ══════════════════════════════════════════════════
+   🎵 LAGU HAPPY BIRTHDAY — Web Audio API
+   Nada asli "Happy Birthday to You" dalam nada C Mayor
+   Tidak pakai file MP3, tidak diblock Chrome,
+   dimainkan setelah user klik (ada interaksi dulu).
+══════════════════════════════════════════════════ */
+let _hbdSources = [];  // untuk stop lagu jika perlu
+
+function playHappyBirthday(onDone) {
+    if (!AC) return;
+    stopHappyBirthday();
+
+    const C4=261.63, D4=293.66, E4=329.63, F4=349.23,
+          G4=392.00, A4=440.00, B4=493.88,
+          C5=523.25, D5=587.33, E5=659.25, F5=698.46, G5=783.99;
+
+    const BPM  = 100;
+    const BEAT = 60 / BPM;
+    const Q=BEAT, H=BEAT*2, DH=BEAT*3, E=BEAT*0.5, DQ=BEAT*1.5;
+    const GAP  = 0.04;
+
+    const score = [
+        [G4,DQ,0],[G4,E,0],[A4,Q,0],[G4,Q,0],[C5,Q,0],[B4,H,GAP*3],
+        [G4,DQ,0],[G4,E,0],[A4,Q,0],[G4,Q,0],[D5,Q,0],[C5,H,GAP*3],
+        [G4,DQ,0],[G4,E,0],[G5,Q,0],[E5,Q,0],[C5,Q,0],[B4,Q,0],[A4,H,GAP*2],
+        [F5,DQ,0],[F5,E,0],[E5,Q,0],[C5,Q,0],[D5,Q,0],[C5,DH,0],
+    ];
+
+    /* Hitung total durasi lagu */
+    const totalDur = score.reduce((acc,[,dur,gap])=>acc+dur+gap, 0) + 0.3;
+
+    let t = AC.currentTime + 0.3;
+
+    score.forEach(([freq,dur,extraGap]) => {
+        const playDur = dur - GAP;
+
+        const o1=AC.createOscillator(), g1=AC.createGain();
+        o1.type='sine'; o1.frequency.value=freq;
+        g1.gain.setValueAtTime(0,t);
+        g1.gain.linearRampToValueAtTime(0.28,t+0.02);
+        g1.gain.setValueAtTime(0.28,t+playDur*0.6);
+        g1.gain.exponentialRampToValueAtTime(0.001,t+playDur);
+        o1.connect(g1); g1.connect(getMaster());
+        o1.start(t); o1.stop(t+playDur);
+        _hbdSources.push(o1);
+
+        const o2=AC.createOscillator(), g2=AC.createGain();
+        o2.type='triangle'; o2.frequency.value=freq*2;
+        g2.gain.setValueAtTime(0,t);
+        g2.gain.linearRampToValueAtTime(0.10,t+0.02);
+        g2.gain.exponentialRampToValueAtTime(0.001,t+playDur*0.7);
+        o2.connect(g2); g2.connect(getMaster());
+        o2.start(t); o2.stop(t+playDur);
+        _hbdSources.push(o2);
+
+        const o3=AC.createOscillator(), g3=AC.createGain();
+        o3.type='sine'; o3.frequency.value=freq*3;
+        g3.gain.setValueAtTime(0.06,t);
+        g3.gain.exponentialRampToValueAtTime(0.001,t+0.08);
+        o3.connect(g3); g3.connect(getMaster());
+        o3.start(t); o3.stop(t+0.09);
+        _hbdSources.push(o3);
+
+        t += dur + extraGap;
+    });
+
+    /* Progress bar & countdown */
+    const barEl       = document.getElementById('songBar');
+    const countdownEl = document.getElementById('songCountdown');
+    const startTime   = performance.now();
+    const totalMs     = totalDur * 1000;
+    let   _raf;
+
+    function updateBar() {
+        const elapsed = performance.now() - startTime;
+        const pct     = Math.min(100, (elapsed / totalMs) * 100);
+        if (barEl) barEl.style.width = pct + '%';
+
+        const secLeft = Math.max(0, Math.ceil((totalMs - elapsed) / 1000));
+        if (countdownEl) {
+            countdownEl.textContent = secLeft > 0
+                ? `Lanjut otomatis dalam ${secLeft} detik...`
+                : 'Siap melanjutkan... 🎉';
+        }
+
+        if (elapsed < totalMs) {
+            _raf = requestAnimationFrame(updateBar);
+        } else {
+            cancelAnimationFrame(_raf);
+            if (onDone) onDone();
+        }
+    }
+    _raf = requestAnimationFrame(updateBar);
+    /* Simpan raf id untuk cancel jika stop */
+    _hbdSources._raf = _raf;
+    _hbdSources._updateBar = updateBar;
+    _hbdSources._startTime = startTime;
+    _hbdSources._totalMs   = totalMs;
+}
+
+function stopHappyBirthday() {
+    if (_hbdSources._raf) cancelAnimationFrame(_hbdSources._raf);
+    _hbdSources.forEach(s => { if (typeof s.stop === 'function') try { s.stop(); } catch(e){} });
+    _hbdSources = [];
+    /* Reset bar */
+    const b = document.getElementById('songBar');
+    if (b) b.style.width = '0%';
+}
+
+/* ══════════════════════════════════════════════════
+   S0 — TOMBOL MULAI
+══════════════════════════════════════════════════ */
+document.getElementById('btnMulai').addEventListener('click', () => {
+    initAudio();
+    sfxClick();
+    hide('s0', 800);
+    show('s1', 300);
+    setTimeout(startParticles, 500);
+});
+
+/* ══════════════════════════════════════════════════
+   S1 — PARTICLE ANIMATION
+══════════════════════════════════════════════════ */
+const cv  = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+let W, H;
+
+function resizeCv() { W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; }
+
+const COLS = ['#ff1493','#ff69b4','#ffb6c1','#fff','#ffc0cb','#c084fc'];
+let particles = [], targets = [], fireworks = [];
+let stepIdx = 0, animRunning = false, canvasActive = false;
+let flash = 0, fwInterval = null;
+
+/* Hujan */
+let rain = [];
+function buildRain() {
+    const cnt = W < 600 ? 220 : 420;
+    rain = Array.from({ length: cnt }, () => ({
+        x: Math.random()*W, y: Math.random()*H,
+        spd: Math.random()*5+2, len: Math.random()*18+7,
+        opa: Math.random()*0.5+0.08, tk: Math.random()*1.5+0.4
+    }));
+}
+function drawRain() {
+    rain.forEach(p => {
+        p.y += p.spd;
+        if (p.y > H) { p.y = -p.len; p.x = Math.random()*W; }
+        ctx.strokeStyle = `rgba(255,20,147,${p.opa})`;
+        ctx.lineWidth   = p.tk;
+        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x, p.y+p.len); ctx.stroke();
+    });
+}
+
+/* Partikel piksel */
+class Particle {
+    constructor() {
+        this.x = Math.random()*W; this.y = Math.random()*H;
+        this.tx = this.x; this.ty = this.y;
+        this.color = COLS[Math.floor(Math.random()*COLS.length)];
+        this.size  = Math.random()*1.8+0.7;
+        this.vx=0; this.vy=0; this.acc=0.09; this.fr=0.84;
+    }
+    update() {
+        if (mouse.x !== null) {
+            const dx=this.x-mouse.x, dy=this.y-mouse.y, d=Math.sqrt(dx*dx+dy*dy);
+            if (d < mouse.r) { const f=(mouse.r-d)/mouse.r; this.vx+=(dx/d)*f*7; this.vy+=(dy/d)*f*7; }
+        }
+        this.vx += (this.tx-this.x)*this.acc; this.vy += (this.ty-this.y)*this.acc;
+        this.vx *= this.fr; this.vy *= this.fr;
+        this.x  += this.vx; this.y  += this.vy;
+    }
+    draw() {
+        ctx.fillStyle = this.color;
+        ctx.beginPath(); ctx.arc(this.x,this.y,this.size,0,Math.PI*2); ctx.fill();
+    }
+}
+
+/* Kembang api */
+class Firework {
+    constructor(x, y, special) {
+        this.special = special;
+        this.pts = Array.from({ length: special?140:55 }, () => {
+            const a=Math.random()*Math.PI*2, sp=Math.random()*(special?22:14);
+            return { x,y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp, alpha:1,
+                size:Math.random()*(special?3.5:2.5)+0.8,
+                color: special ? COLS[Math.floor(Math.random()*COLS.length)]
+                               : `hsl(${Math.random()*360},100%,70%)` };
+        });
+        boom();
+    }
+    draw() {
+        const dc = this.special ? 0.012 : 0.018;
+        for (const p of this.pts) {
+            p.vx*=0.93; p.vy*=0.93; p.vy+=0.18;
+            p.x+=p.vx; p.y+=p.vy; p.alpha-=dc;
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.fillStyle   = p.color;
+            ctx.beginPath(); ctx.arc(p.x,p.y,p.size,0,Math.PI*2); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        this.pts = this.pts.filter(p=>p.alpha>0);
+    }
+}
+
+/* Pixel sampler */
+function sample(fn, gap) {
+    const off = document.createElement('canvas');
+    off.width=W; off.height=H;
+    const oc=off.getContext('2d'); fn(oc);
+    const d=oc.getImageData(0,0,W,H).data, res=[];
+    for (let y=0; y<H; y+=gap) for (let x=0; x<W; x+=gap)
+        if (d[(y*W+x)*4+3]>128) res.push({x,y});
+    return res;
+}
+function txtOff(oc, text, size) {
+    oc.fillStyle='white'; oc.font=`bold ${size}px Arial`;
+    oc.textAlign='center'; oc.textBaseline='middle';
+    oc.fillText(text, W/2, H/2);
+}
+function starOff(oc) {
+    const cx=W/2, cy=H/2, OR=Math.min(W,H)*0.37, IR=OR*0.55;
+    oc.strokeStyle='white'; oc.lineWidth=W<600?8:12;
+    oc.beginPath();
+    let rot=Math.PI/2*3, step=Math.PI/5;
+    oc.moveTo(cx, cy-OR);
+    for (let i=0; i<5; i++) {
+        oc.lineTo(cx+Math.cos(rot)*OR, cy+Math.sin(rot)*OR); rot+=step;
+        oc.lineTo(cx+Math.cos(rot)*IR, cy+Math.sin(rot)*IR); rot+=step;
+    }
+    oc.closePath(); oc.stroke();
+    oc.fillStyle='white'; oc.textAlign='center'; oc.textBaseline='middle';
+    oc.font=`bold ${W<600?40:68}px Arial`;
+    oc.fillText('ANGIE', cx, cy+5);
+}
+
+function applyTargets(t) {
+    targets = t;
+    for (let i=0; i<particles.length; i++) {
+        const p=particles[i];
+        const tgt=targets[i%targets.length]||{x:Math.random()*W,y:Math.random()*H};
+        p.tx=tgt.x; p.ty=tgt.y;
+        p.vx+=(Math.random()-0.5)*28; p.vy+=(Math.random()-0.5)*28;
+    }
+}
+
+const seq = [
+    { type:'text', val:'3',        dur:2000, size:260, gap:6 },
+    { type:'text', val:'2',        dur:2000, size:260, gap:6 },
+    { type:'text', val:'1',        dur:2000, size:260, gap:6 },
+    { type:'text', val:'Happy',    dur:2200, size:130, gap:5 },
+    { type:'text', val:'Birthday', dur:2200, size:104, gap:5 },
+    { type:'text', val:'To You!',  dur:2500, size: 94, gap:5 },
+    { type:'star',                 dur:9999999,        gap:4 }
+];
+
+function nextStep() {
+    if (!animRunning) return;
+    const s = seq[stepIdx];
+    ting();
+    if (s.type === 'text') {
+        const sz = W<600 ? s.size*0.72 : s.size;
+        applyTargets(sample(c=>txtOff(c,s.val,sz), s.gap));
+    } else {
+        applyTargets(sample(c=>starOff(c), s.gap));
+        fwInterval = setInterval(() => {
+            if (canvasActive) fireworks.push(new Firework(Math.random()*W, Math.random()*H*0.45));
+        }, 900);
+        setTimeout(() => {
+            const b = document.getElementById('btnKartu');
+            b.classList.add('show');
+            setTimeout(() => b.classList.add('fadein'), 60);
+        }, 3000);
+    }
+    if (stepIdx < seq.length-1)
+        setTimeout(() => { stepIdx++; nextStep(); }, s.dur);
+}
+
+const mouse = { x:null, y:null, r:90 };
+let mx0=0, my0=0, msw=false;
+function mDown(x,y) { mx0=x; my0=y; mouse.x=x; mouse.y=y; msw=false; }
+function mMove(x,y) { mouse.x=x; mouse.y=y; if(Math.abs(x-mx0)>8||Math.abs(y-my0)>8) msw=true; }
+function mUp() {
+    if (!msw && stepIdx>=seq.length-1 && canvasActive)
+        { fireworks.push(new Firework(mx0,my0,true)); flash=0.2; }
+    mouse.x=null; mouse.y=null; msw=false;
+}
+window.addEventListener('mousedown',  e=>{ if(!e.target.closest('button')) mDown(e.clientX,e.clientY); });
+window.addEventListener('mousemove',  e=>mMove(e.clientX,e.clientY));
+window.addEventListener('mouseup',    mUp);
+window.addEventListener('touchstart', e=>{ if(!e.target.closest('button')) mDown(e.touches[0].clientX,e.touches[0].clientY); },{passive:false});
+window.addEventListener('touchmove',  e=>mMove(e.touches[0].clientX,e.touches[0].clientY),{passive:false});
+window.addEventListener('touchend',   mUp);
+window.addEventListener('resize', () => {
+    W=cv.width=window.innerWidth; H=cv.height=window.innerHeight;
+    if (!animRunning||!canvasActive) return;
+    const s=seq[stepIdx];
+    if (s.type==='text') applyTargets(sample(c=>txtOff(c,s.val,W<600?s.size*0.72:s.size),s.gap));
+    else                 applyTargets(sample(c=>starOff(c),s.gap));
+});
+
+let loopStarted = false;
+function renderLoop() {
+    requestAnimationFrame(renderLoop);
+    if (!canvasActive) return;
+    ctx.fillStyle='rgba(6,0,15,0.33)'; ctx.fillRect(0,0,W,H);
+    if (flash>0) { ctx.fillStyle=`rgba(255,255,255,${flash})`; ctx.fillRect(0,0,W,H); flash-=0.033; }
+    if (stepIdx<6 && animRunning) drawRain();
+    for (let i=fireworks.length-1; i>=0; i--) {
+        fireworks[i].draw();
+        if (fireworks[i].pts.length===0) fireworks.splice(i,1);
+    }
+    for (const p of particles) { p.update(); p.draw(); }
+}
+
+function startParticles() {
+    resizeCv();
+    buildRain();
+    particles = Array.from({ length: 3000 }, () => new Particle());
+    canvasActive = true;
+    animRunning  = true;
+    if (!loopStarted) { loopStarted=true; renderLoop(); }
+    nextStep();
+}
+
+/* Tombol: Buka Kartu */
+document.getElementById('btnKartu').addEventListener('click', () => {
+    if (fwInterval) clearInterval(fwInterval);
+    canvasActive = false;
+    sfxClick();
+    sfxWhoosh();
+    hide('s1', 800);
+    show('s2', 200);
+    setTimeout(() => {
+        document.getElementById('card').classList.add('zoom');
+
+        /* Tampilkan progress bar lagu */
+        setTimeout(() => {
+            const wrap = document.getElementById('songBarWrap');
+            wrap.classList.add('show');
+            setTimeout(() => wrap.classList.add('fadein'), 50);
+
+            /* Mulai lagu — setelah selesai auto-pindah ke hadiah */
+            playHappyBirthday(() => {
+                /* Sembunyikan bar, tampilkan tombol */
+                wrap.classList.remove('fadein');
+                setTimeout(() => wrap.classList.remove('show'), 600);
+
+                const btns = document.getElementById('cardBtns');
+                btns.classList.add('show');
+                document.getElementById('btnHadiah').classList.add('show');
+
+                /* Auto-pindah 2 detik setelah lagu selesai */
+                _autoAdvTimer = setTimeout(() => goToGame(), 2000);
+            });
+        }, 600);
+    }, 350);
+});
+
+/* Auto-advance timer (bisa dibatalkan jika user klik replay) */
+let _autoAdvTimer = null;
+
+function goToGame() {
+    clearTimeout(_autoAdvTimer);
+    stopHappyBirthday();
+    sfxClick();
+    sfxWhoosh();
+    hide('s2', 800);
+    show('s25', 200);
+    setTimeout(() => startGame(), 400);
+}
+
+function goToWheel() {
+    sfxClick();
+    sfxWhoosh();
+    hide('s25', 800);
+    show('s3', 200);
+}
+
+/* Tombol: Putar Lagi */
+document.getElementById('btnReplay').addEventListener('click', () => {
+    clearTimeout(_autoAdvTimer);
+    sfxClick();
+
+    const btns = document.getElementById('cardBtns');
+    btns.classList.remove('show');
+    document.getElementById('btnHadiah').classList.remove('show');
+
+    const wrap = document.getElementById('songBarWrap');
+    const bar  = document.getElementById('songBar');
+    bar.style.width = '0%';
+    wrap.classList.add('show');
+    setTimeout(() => wrap.classList.add('fadein'), 50);
+
+    playHappyBirthday(() => {
+        wrap.classList.remove('fadein');
+        setTimeout(() => wrap.classList.remove('show'), 600);
+        btns.classList.add('show');
+        document.getElementById('btnHadiah').classList.add('show');
+        _autoAdvTimer = setTimeout(() => goToGame(), 2000);
+    });
+});
+
+/* ════════════════════════════════════════════════════
+   MINI GAME — TANGKAP BENTUK ULANG TAHUN
+   Tangkap 🎂🎈🎁🎊⭐ = +10 poin
+   Hindari 💣 = −15 poin
+   Waktu 30 detik, target 50 poin = +1 spin bonus
+════════════════════════════════════════════════════ */
+const gc   = document.getElementById('gameCanvas');
+const gctx = gc.getContext('2d');
+let GW, GH;
+
+let gameRunning  = false;
+let gameScore    = 0;
+let gameTimer    = 30;
+let gameBonusWon = false;
+let gameItems    = [];
+let gameTimerInt = null;
+let gameRafId    = null;
+let gameSpawnInt = null;
+
+const GOOD_EMOJIS = ['🎂','🎈','🎁','🎊','⭐','🎀','🍰'];
+const BAD_EMOJI   = '💣';
+const GOOD_PTS    = 10;
+const BAD_PTS     = 15;
+const TARGET_PTS  = 50;
+const GAME_DUR    = 30;
+
+function resizeGame() {
+    GW = gc.width  = window.innerWidth;
+    GH = gc.height = window.innerHeight;
+}
+
+class GameItem {
+    constructor() {
+        const isBad  = Math.random() < 0.22;  // 22% bom
+        this.bad     = isBad;
+        this.emoji   = isBad ? BAD_EMOJI : GOOD_EMOJIS[Math.floor(Math.random()*GOOD_EMOJIS.length)];
+        this.size    = GW < 500 ? 42 : 52;
+        this.x       = Math.random() * (GW - this.size*2) + this.size;
+        this.y       = -this.size;
+        this.vy      = Math.random() * 3.5 + 2.5;
+        this.vx      = (Math.random()-0.5) * 1.5;
+        this.rot     = 0;
+        this.rotSpd  = (Math.random()-0.5) * 0.08;
+        this.scale   = 1;
+        this.opacity = 1;
+        this.hit     = false;
+    }
+    update() {
+        if (this.hit) {
+            this.scale   += 0.08;
+            this.opacity -= 0.12;
+            return;
+        }
+        this.y   += this.vy;
+        this.x   += this.vx;
+        this.rot += this.rotSpd;
+        /* Pantul dari sisi */
+        if (this.x < this.size/2 || this.x > GW-this.size/2) this.vx *= -1;
+    }
+    draw() {
+        if (this.opacity <= 0) return;
+        gctx.save();
+        gctx.globalAlpha = Math.max(0, this.opacity);
+        gctx.translate(this.x, this.y);
+        gctx.rotate(this.rot);
+        gctx.scale(this.scale, this.scale);
+        gctx.font      = `${this.size}px Arial`;
+        gctx.textAlign = 'center';
+        gctx.textBaseline = 'middle';
+
+        /* Shadow lembut */
+        gctx.shadowColor = this.bad ? 'rgba(255,50,50,0.6)' : 'rgba(255,20,147,0.4)';
+        gctx.shadowBlur  = 12;
+        gctx.fillText(this.emoji, 0, 0);
+        gctx.restore();
+    }
+    isOffscreen() { return this.y > GH + this.size || this.opacity <= 0; }
+    hitTest(tx, ty) {
+        const r = this.size * 0.55;
+        return Math.hypot(tx-this.x, ty-this.y) < r;
+    }
+}
+
+/* Partikel burst saat ketuk */
+let gameBursts = [];
+class Burst {
+    constructor(x, y, good) {
+        this.pts = Array.from({length:12}, () => {
+            const a = Math.random()*Math.PI*2;
+            const s = Math.random()*5+3;
+            return {x,y, vx:Math.cos(a)*s, vy:Math.sin(a)*s,
+                alpha:1, r:Math.random()*4+2,
+                color: good ? `hsl(${Math.random()*60+300},100%,70%)` : '#ff4444'};
+        });
+    }
+    draw() {
+        for (const p of this.pts) {
+            p.vx*=0.9; p.vy*=0.9; p.vy+=0.15;
+            p.x+=p.vx; p.y+=p.vy; p.alpha-=0.06;
+            gctx.globalAlpha = Math.max(0,p.alpha);
+            gctx.fillStyle   = p.color;
+            gctx.beginPath(); gctx.arc(p.x,p.y,p.r,0,Math.PI*2); gctx.fill();
+        }
+        gctx.globalAlpha = 1;
+        this.pts = this.pts.filter(p=>p.alpha>0);
+    }
+}
+
+/* Floating score text */
+let gameFloats = [];
+class FloatText {
+    constructor(x, y, text, good) {
+        this.x=x; this.y=y; this.text=text;
+        this.color = good ? '#7aff7a' : '#ff6b6b';
+        this.alpha = 1; this.vy = -2.5;
+        this.font  = 'bold 22px Arial';
+    }
+    draw() {
+        this.y   += this.vy;
+        this.vy  *= 0.96;
+        this.alpha -= 0.022;
+        gctx.globalAlpha  = Math.max(0,this.alpha);
+        gctx.font         = this.font;
+        gctx.fillStyle    = this.color;
+        gctx.textAlign    = 'center';
+        gctx.textBaseline = 'middle';
+        gctx.shadowColor  = this.color;
+        gctx.shadowBlur   = 8;
+        gctx.fillText(this.text, this.x, this.y);
+        gctx.globalAlpha = 1; gctx.shadowBlur = 0;
+    }
+}
+
+function updateGameHUD() {
+    document.getElementById('gameScore').innerText = Math.max(0, gameScore);
+    const timerEl = document.getElementById('gameTimer');
+    timerEl.innerText = gameTimer;
+    timerEl.className = 'game-timer-val' + (gameTimer <= 5 ? ' urgent' : '');
+    const pct = Math.min(100, Math.max(0, gameScore) / TARGET_PTS * 100);
+    document.getElementById('gameProgressBar').style.width = pct + '%';
+}
+
+function gameLoop() {
+    gctx.clearRect(0, 0, GW, GH);
+
+    /* Background gradient */
+    const bg = gctx.createRadialGradient(GW/2,GH/2,0, GW/2,GH/2,GH*0.7);
+    bg.addColorStop(0, '#120028');
+    bg.addColorStop(1, '#06000f');
+    gctx.fillStyle = bg; gctx.fillRect(0,0,GW,GH);
+
+    /* Update & draw items */
+    for (let i=gameItems.length-1; i>=0; i--) {
+        gameItems[i].update();
+        gameItems[i].draw();
+        if (gameItems[i].isOffscreen()) gameItems.splice(i,1);
+    }
+
+    /* Bursts */
+    for (let i=gameBursts.length-1; i>=0; i--) {
+        gameBursts[i].draw();
+        if (gameBursts[i].pts.length===0) gameBursts.splice(i,1);
+    }
+
+    /* Float texts */
+    for (let i=gameFloats.length-1; i>=0; i--) {
+        gameFloats[i].draw();
+        if (gameFloats[i].alpha<=0) gameFloats.splice(i,1);
+    }
+
+    if (gameRunning) gameRafId = requestAnimationFrame(gameLoop);
+}
+
+function onGameTap(x, y) {
+    if (!gameRunning) return;
+    let hit = false;
+    for (let i=gameItems.length-1; i>=0; i--) {
+        const item = gameItems[i];
+        if (!item.hit && item.hitTest(x,y)) {
+            item.hit = true;
+            hit = true;
+            const good = !item.bad;
+            if (good) {
+                gameScore += GOOD_PTS;
+                gameBursts.push(new Burst(x,y,true));
+                gameFloats.push(new FloatText(x,y-30,`+${GOOD_PTS}`,true));
+                ting();
+            } else {
+                gameScore -= BAD_PTS;
+                gameBursts.push(new Burst(x,y,false));
+                gameFloats.push(new FloatText(x,y-30,`-${BAD_PTS}`,false));
+                boom();
+            }
+            updateGameHUD();
+            break;
+        }
+    }
+}
+
+/* Touch/mouse handler game */
+function gameHandleTouch(e) {
+    e.preventDefault();
+    const rect = gc.getBoundingClientRect();
+    const touches = e.changedTouches || [e];
+    for (const t of touches) {
+        const x = (t.clientX||t.pageX) - rect.left;
+        const y = (t.clientY||t.pageY) - rect.top;
+        onGameTap(x,y);
+    }
+}
+
+function startGame() {
+    resizeGame();
+    gameScore    = 0;
+    gameTimer    = GAME_DUR;
+    gameItems    = [];
+    gameBursts   = [];
+    gameFloats   = [];
+    gameRunning  = true;
+
+    document.getElementById('gameOverlay').classList.remove('show');
+    updateGameHUD();
+
+    /* Spawn items makin cepat seiring waktu */
+    let spawnDelay = 900;
+    function scheduleSpawn() {
+        if (!gameRunning) return;
+        gameItems.push(new GameItem());
+        spawnDelay = Math.max(350, spawnDelay - 15);
+        gameSpawnInt = setTimeout(scheduleSpawn, spawnDelay);
+    }
+    scheduleSpawn();
+
+    /* Timer countdown */
+    gameTimerInt = setInterval(() => {
+        gameTimer--;
+        updateGameHUD();
+        if (gameTimer <= 0) endGame();
+    }, 1000);
+
+    gameRafId = requestAnimationFrame(gameLoop);
+
+    gc.addEventListener('click',      gameHandleTouch, {passive:false});
+    gc.addEventListener('touchstart', gameHandleTouch, {passive:false});
+}
+
+function endGame() {
+    gameRunning = false;
+    clearInterval(gameTimerInt);
+    clearTimeout(gameSpawnInt);
+    cancelAnimationFrame(gameRafId);
+    gc.removeEventListener('click',      gameHandleTouch);
+    gc.removeEventListener('touchstart', gameHandleTouch);
+
+    const finalScore = Math.max(0, gameScore);
+    gameBonusWon     = finalScore >= TARGET_PTS;
+
+    const overlay   = document.getElementById('gameOverlay');
+    const emoji     = document.getElementById('goEmoji');
+    const title     = document.getElementById('goTitle');
+    const scoreEl   = document.getElementById('goScore');
+    const bonusEl   = document.getElementById('goBonus');
+    const failEl    = document.getElementById('goFail');
+    const retryBtn  = document.getElementById('goBtnRetry');
+
+    if (gameBonusWon) {
+        emoji.innerText   = '🎯';
+        title.innerText   = 'Mantap Banget!';
+        scoreEl.innerHTML = `Skor kamu: <b>${finalScore}</b> poin 🔥<br>Target 50 tercapai!`;
+        bonusEl.style.display = 'block';
+        failEl.style.display  = 'none';
+        spinsLeft++; /* +1 spin bonus! */
+        document.getElementById('chancesLeft').innerText = spinsLeft;
+        sfxJackpot();
+    } else {
+        emoji.innerText   = '😅';
+        title.innerText   = finalScore >= 30 ? 'Hampir!' : 'Kurang Nih!';
+        scoreEl.innerHTML = `Skor kamu: <b>${finalScore}</b> poin<br>Butuh ${TARGET_PTS} untuk bonus spin.`;
+        bonusEl.style.display = 'none';
+        failEl.style.display  = 'block';
+        retryBtn.style.display = 'block';
+        sfxWin();
+    }
+
+    overlay.classList.add('show');
+    document.getElementById('goBtnMain').innerText = gameBonusWon
+        ? `Ke Hadiah (+${spinsLeft} spin) 🎁` : 'Tetap ke Hadiah 🎁';
+}
+
+document.getElementById('goBtnMain').addEventListener('click', () => {
+    sfxClick();
+    goToWheel();
+});
+
+document.getElementById('goBtnRetry').addEventListener('click', () => {
+    sfxClick();
+    startGame();
+});
+
+/* ══════════════════════════════════════════════════
+   S2 → S3
+══════════════════════════════════════════════════ */
+document.getElementById('btnHadiah').addEventListener('click', () => goToGame());
+
+/* ══════════════════════════════════════════════════
+   S3 — SPIN WHEEL
+   Hadiah baru (6 sektor):
+   idx 0 = Coklat
+   idx 1 = Cimory Bites
+   idx 2 = 5k
+   idx 3 = THR 🎉 (Utama!)   ← Spin 1 PASTI sini
+   idx 4 = Pilihan Admin      ← Spin 2 PASTI sini
+   idx 5 = Cimory Bites
+══════════════════════════════════════════════════ */
+const wc   = document.getElementById('wc');
+const wCtx = wc.getContext('2d');
+
+const prizes = [
+    'Coklat',
+    'Cimory Bites',
+    '5k',
+    'THR 🎉',
+    'Pilihan Admin',
+    'Cimory Bites'
+];
+
+/* Warna per sektor — gradasi elegan */
+const SECTOR_COLORS = [
+    ['#9b0045','#c2006b'],   // Coklat — merah tua
+    ['#d4006e','#ff1493'],   // Cimory  — pink terang
+    ['#6b0030','#a0004a'],   // 5k      — merah muda tua
+    ['#ff1493','#ff69b4'],   // THR     — pink neon (mencolok)
+    ['#8b0040','#c0005a'],   // Pilihan — merah
+    ['#c0006a','#e8008a'],   // Cimory  — pink sedang
+];
+
+/* Gambar roda */
+(function drawWheel() {
+    const cx=wc.width/2, cy=wc.height/2, r=cx;
+    const arc=(Math.PI*2)/prizes.length;
+
+    for (let i=0; i<prizes.length; i++) {
+        const a = i * arc;
+
+        /* Gradient per sektor */
+        const grd = wCtx.createRadialGradient(cx,cy,0, cx,cy,r);
+        grd.addColorStop(0,   SECTOR_COLORS[i][0]);
+        grd.addColorStop(0.7, SECTOR_COLORS[i][1]);
+        grd.addColorStop(1,   SECTOR_COLORS[i][0]);
+
+        wCtx.beginPath();
+        wCtx.fillStyle = grd;
+        wCtx.moveTo(cx,cy);
+        wCtx.arc(cx,cy,r,a,a+arc,false);
+        wCtx.lineTo(cx,cy);
+        wCtx.fill();
+
+        /* Garis batas halus */
+        wCtx.strokeStyle = 'rgba(255,255,255,0.35)';
+        wCtx.lineWidth   = 1.5;
+        wCtx.stroke();
+
+        /* Label */
+        wCtx.save();
+        wCtx.translate(
+            cx + Math.cos(a+arc/2)*(r*0.62),
+            cy + Math.sin(a+arc/2)*(r*0.62)
+        );
+        wCtx.rotate(a+arc/2);
+        wCtx.fillStyle    = '#fff';
+        wCtx.font         = 'bold 19px Arial';
+        wCtx.textAlign    = 'center';
+        wCtx.textBaseline = 'middle';
+        wCtx.shadowColor  = 'rgba(0,0,0,0.5)';
+        wCtx.shadowBlur   = 4;
+
+        const txt = prizes[i];
+        if (txt === 'THR 🎉') {
+            wCtx.font = 'bold 17px Arial';
+            wCtx.fillText('THR', 0, -11);
+            wCtx.fillText('🎉', 0, 11);
+        } else if (txt === 'Pilihan Admin') {
+            wCtx.font = 'bold 15px Arial';
+            wCtx.fillText('Pilihan', 0, -11);
+            wCtx.fillText('Admin', 0, 11);
+        } else if (txt === 'Cimory Bites') {
+            wCtx.font = 'bold 15px Arial';
+            wCtx.fillText('Cimory', 0, -11);
+            wCtx.fillText('Bites', 0, 11);
+        } else {
+            wCtx.fillText(txt, 0, 0);
+        }
+        wCtx.restore();
+    }
+
+    /* Lingkaran tengah */
+    const cg = wCtx.createRadialGradient(cx,cy,0, cx,cy,28);
+    cg.addColorStop(0, '#fff');
+    cg.addColorStop(1, '#ffb6c1');
+    wCtx.beginPath(); wCtx.arc(cx,cy,24,0,Math.PI*2);
+    wCtx.fillStyle = cg; wCtx.fill();
+    wCtx.strokeStyle='rgba(255,20,147,0.5)'; wCtx.lineWidth=3; wCtx.stroke();
+})();
+
+/* ── SPIN LOGIC — DIJAMIN AKURAT ──
+   Spin 1 → idx 3 (THR)          PASTI
+   Spin 2 → idx 4 (Pilihan Admin) PASTI
+   Spin BONUS (jika menang game) → 99% bukan Coklat, 1% Coklat (hampir mustahil 😂)
+     - 99%: salah satu dari Cimory Bites (idx1), 5k (idx2), Cimory Bites (idx5)
+     - 1% : Coklat (idx0)
+*/
+let spinsLeft=2, curRot=0;
+
+function spinTo(tidx, onDone) {
+    const btn    = document.getElementById('spinBtn');
+    const res    = document.getElementById('resultTxt');
+    btn.disabled = true;
+    res.innerText = 'Roda berputar... 🌀';
+    sfxClick();
+
+    const secDeg = 360 / prizes.length;
+    const center = tidx * secDeg + secDeg/2;
+    const jitter = (Math.random()-0.5) * (secDeg-12);
+
+    let rot = (-(center+jitter) - 90) % 360;
+    while (rot <= curRot) rot += 360;
+    rot += 5 * 360;
+    curRot = rot;
+    wc.style.transform = `rotate(${curRot}deg)`;
+    sfxWheelSpin(5000);
+
+    setTimeout(() => {
+        sfxWheelStop();
+        spinsLeft--;
+        document.getElementById('chancesLeft').innerText = Math.max(0,spinsLeft);
+        if (onDone) onDone(tidx);
+    }, 5000);
+}
+
+document.getElementById('spinBtn').addEventListener('click', () => {
+    if (spinsLeft<=0) return;
+
+    const totalSpent = 2 + (gameBonusWon?1:0); // total spin yang harusnya ada
+    const spinNum    = totalSpent - spinsLeft + 1; // spin ke berapa sekarang
+
+    if (spinNum === 1) {
+        /* Spin 1: PASTI THR */
+        spinTo(3, (idx) => {
+            sfxWin();
+            const res = document.getElementById('resultTxt');
+            const btn = document.getElementById('spinBtn');
+            res.innerHTML = `🎉 SELAMAT! Dapat <b>THR</b>!<br>
+                <span style="font-size:13px;color:#ddd;">
+                Masih ada ${spinsLeft} putaran lagi! 😉
+                </span>`;
+            btn.disabled  = false;
+            btn.innerText = spinsLeft===1 ? '🎯 Putar Terakhir!' : '🎯 Putar Lagi!';
+        });
+
+    } else if (spinNum === 2 && !gameBonusWon) {
+        /* Spin 2 normal (tanpa bonus): PASTI Pilihan Admin */
+        spinTo(4, (idx) => {
+            sfxJackpot();
+            showFinalResult();
+        });
+
+    } else if (spinNum === 2 && gameBonusWon) {
+        /* Spin 2 dengan bonus: PASTI Pilihan Admin */
+        spinTo(4, (idx) => {
+            sfxWin();
+            const res = document.getElementById('resultTxt');
+            const btn = document.getElementById('spinBtn');
+            res.innerHTML = `🎀 Dapat <b>Pilihan Admin</b>!<br>
+                <span style="font-size:13px;color:#ddd;">
+                Masih ada 1 putaran BONUS! 🎯
+                </span>`;
+            btn.disabled  = false;
+            btn.innerText = '🎲 Spin BONUS!';
+        });
+
+    } else {
+        /* Spin BONUS ke-3: 1% Coklat, 99% hadiah lain */
+        /*
+         * 99% → random antara idx 1 (Cimory), 2 (5k), 5 (Cimory)
+         * 1%  → idx 0 (Coklat) — hampir mustahil 😂
+         */
+        const roll   = Math.random();
+        let bonusIdx;
+        if (roll < 0.01) {
+            bonusIdx = 0; /* 1% Coklat */
+        } else {
+            /* 99% dibagi rata ke 3 pilihan non-unggulan */
+            const pool = [1, 2, 5];
+            bonusIdx   = pool[Math.floor(Math.random()*pool.length)];
+        }
+
+        spinTo(bonusIdx, (idx) => {
+            sfxJackpot();
+            const res = document.getElementById('resultTxt');
+            const btn = document.getElementById('spinBtn');
+            if (idx === 0) {
+                /* Coklat — 1% kejadian langka */
+                res.innerHTML = `😱 WOW LANGKA BANGET! Dapat <b>Coklat</b>! 🍫<br>
+                    <span style="font-size:13px;color:#ddd;">
+                    Selamat! Kamu masuk 1% keberuntungan! 🍀
+                    </span>`;
+            } else {
+                res.innerHTML = `🎲 Spin Bonus! Dapat <b>${prizes[idx]}</b>!<br>
+                    <span style="font-size:13px;color:#ddd;">
+                    Mantap! Bonus dari permainan tadi 🎮
+                    </span>`;
+            }
+            showFinalResult(prizes[idx]);
+        });
+    }
+});
+
+function showFinalResult(bonusPrize) {
+    const btn = document.getElementById('spinBtn');
+    btn.style.display = 'none';
+    document.getElementById('waBtn').style.display = 'none';
+
+    /* Kumpulkan semua hadiah yang didapat */
+    const allPrizes = ['THR 🎉', 'Pilihan Admin 🎀'];
+    if (bonusPrize) allPrizes.push(bonusPrize);
+
+    const res = document.getElementById('resultTxt');
+
+    /* Render UI pilih hadiah */
+    res.innerHTML = `
+        <div style="font-size:15px;color:#ffb6c1;margin-bottom:8px;line-height:1.6;">
+            🎊 Spin selesai! Hadiah yang kamu dapat:<br>
+            <span style="color:#fff;font-weight:800;">${allPrizes.join(' &nbsp;+&nbsp; ')}</span>
+        </div>
+        <div style="
+            background:rgba(255,20,147,0.12);
+            border:1.5px solid rgba(255,20,147,0.35);
+            border-radius:14px;
+            padding:12px 16px;
+            margin:6px 0 10px;
+            font-size:13px;
+            color:#ff69b4;
+            font-weight:700;
+            line-height:1.6;
+        ">
+            ⚠️ Pilih <u>SALAH SATU</u> hadiah ya!<br>
+            <span style="color:#a080c0;font-weight:500;font-size:12px;">
+            Klik tombol di bawah sesuai pilihanmu,<br>
+            langsung chat admin via WA 📲
+            </span>
+        </div>
+        <div id="prizeChoiceWrap" style="display:flex;flex-direction:column;gap:8px;width:100%;max-width:280px;margin:0 auto;">
+        </div>
+    `;
+
+    /* Generate tombol per hadiah */
+    const wrap = document.getElementById('prizeChoiceWrap');
+    allPrizes.forEach((prize, i) => {
+        const btn = document.createElement('button');
+        btn.innerHTML = `Pilih: <b>${prize}</b>`;
+        btn.style.cssText = `
+            padding: 13px 16px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, ${i===0?'#ff1493,#ff69b4':i===1?'#8e24aa,#ce93d8':'#1565c0,#64b5f6'});
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.3);
+            transition: transform 0.12s;
+        `;
+        btn.addEventListener('touchstart', () => {}, {passive:true}); /* aktifkan :active di iOS */
+        btn.addEventListener('click', () => {
+            sfxClick();
+            sendWA(prize, allPrizes);
+        });
+        wrap.appendChild(btn);
+    });
+}
+
+/* Kirim WA dengan hadiah yang dipilih */
+function sendWA(chosen, allPrizes) {
+    sfxClick();
+    const no  = '628155059122';
+
+    /* List semua hadiah yang didapat untuk konteks */
+    const allList = allPrizes.map(p => `  • ${p}`).join('\n');
+
+    const msg = encodeURIComponent(
+        `Halo admin! Angie udah selesai spin wheel 🎊\n\n` +
+        `Semua hadiah yang keluar:\n${allList}\n\n` +
+        `Angie milih: ✅ *${chosen}*\n\n` +
+        `Boleh diproses ya admin! 🙏`
+    );
+    window.open(`https://wa.me/${no}?text=${msg}`, '_blank');
+}
+</script>
+</body>
+</html>
